@@ -225,12 +225,6 @@ function Nav() {
                     >
                       Oferta Educativa
                     </a>
-                    <a
-                      href="/Resultados"
-                      onClick={(e) => handleLinkClick(e, "/OfertaEducativa")}
-                    >
-                      Resultados Admisión
-                    </a>
                     <li>
                       <a
                         href={convocatoria}
@@ -825,17 +819,6 @@ function Nav() {
                     }}
                   >
                     Oferta Educativa
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/Resultados"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      closeMenu();
-                    }}
-                  >
-                    Resultados Admisión
                   </a>
                 </li>
                 <li>

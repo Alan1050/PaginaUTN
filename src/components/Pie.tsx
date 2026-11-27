@@ -1,7 +1,6 @@
 import "./Pie.css";
 import logoUT from '../assets/logos/logoUTDegradado.png'
-import logoUTGobiero from '../assets/logos/logosUT-Gobierno.png'
-import logoCulturaPaz from '../assets/logos/logoCulturaPaz.png'
+import logoCombinado from '../assets/logos/logos-combinados.png'
 import { FaPhone, FaMapMarkerAlt } from 'react-icons/fa'
 import type { JSX } from "react";
 
@@ -14,8 +13,7 @@ function Footer(): JSX.Element {
         </div>
         <div className="footer-pt2">
           <div className="imagesFooter">
-            <img src={logoUTGobiero} className="logoGobiernoUT" alt="Logo Gobierno del Estado de Nayarit y Universidad Tecnologica de Nayarit" />
-            <img src={logoCulturaPaz} className="logoCulturaPazFooter" alt="Logo Cultura de Paz" />
+            <img src={logoCombinado} className="logoGobiernoUT" alt="Logo Gobierno del Estado de Nayarit, Universidad Tecnologica de Nayarit y Cultura de Paz" />
           </div>
           <div className="contactInfo">
             <a href="https://maps.app.goo.gl/ZdBmhuT67ZRS9xgZA" target="_blank" className="contactItem">

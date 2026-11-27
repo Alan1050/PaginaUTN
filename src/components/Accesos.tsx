@@ -13,20 +13,45 @@ function Accesos() {
 
   return (
     <section className="accesos-container">
-      <div className='ContainerButton1'>
-        <Link to="/Vinculacion"><img src={logoVinculacion} alt="Vinculación" /></Link>
-        <Link to="/Becas"><img src={logoBecas} alt="Becas" /></Link>
-        <a href="https://utnay.edu.mx/recorrido/" target='_blank' rel="noopener noreferrer">
-        <img src={logoRecorrido} alt="Recorrido" /></a>
-        <Link to="/Posgrados"><img src={logoInvestigacion} alt="Investigación" /></Link>
+      <div className="ContainerButton1">
+        <Link to="/Vinculacion">
+          <img src={logoVinculacion} alt="Vinculación" />
+        </Link>
+        <Link to="/Becas">
+          <img src={logoBecas} alt="Becas" />
+        </Link>
+        <a
+          href="https://utnay.edu.mx/recorrido/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img src={logoRecorrido} alt="Recorrido" />
+        </a>
+        <Link to="/Posgrados">
+          <img src={logoInvestigacion} alt="Investigación" />
+        </Link>
       </div>
-      <div className='ContainerButton2'>
-        <a href="https://transparencia.utnay.edu.mx/" 
-        target='_blank' rel="noopener noreferrer"><img src={logoTransparencia} alt="Transparencia" /></a>
-        <Link to="/ComiteEtica"><img src={logoComite} alt="Comité de Ética" /></Link>
-        <a href="https://forms.gle/ebbMNe2izfpJQMKd7" 
-        target='_blank' rel="noopener noreferrer"><img src={logoBuzon} alt="Buzón de Sugerencias" /></a>
-        <Link to="/CulturaPaz"><img src={logoCultura} alt="Cultura de Paz" /></Link>
+      <div className="ContainerButton2">
+        <a
+          href="/Informes/Financieros"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img src={logoTransparencia} alt="Transparencia" />
+        </a>
+        <Link to="/ComiteEtica">
+          <img src={logoComite} alt="Comité de Ética" />
+        </Link>
+        <a
+          href="https://forms.gle/ebbMNe2izfpJQMKd7"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img src={logoBuzon} alt="Buzón de Sugerencias" />
+        </a>
+        <Link to="/CulturaPaz">
+          <img src={logoCultura} alt="Cultura de Paz" />
+        </Link>
       </div>
     </section>
   );

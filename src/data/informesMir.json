@@ -20,6 +20,18 @@
           "nombre": "MIR 1er Trimestre.pdf",
           "archivo": "MIR 1er Trimestre.pdf",
           "tipo": "pdf"
+        },
+        {
+          "id": "mir-segundo-trimestre-2026",
+          "nombre": "MIR 2do Trimestre.pdf",
+          "archivo": "MIR 2do Trimestre.pdf",
+          "tipo": "pdf"
+        },
+        {
+          "id": "mir-tercer-trimestre-2026",
+          "nombre": "MIR 3er. Trimestre.pdf",
+          "archivo": "MIR 3er. trimestre.pdf",
+          "tipo": "pdf"
         }
       ]
     },

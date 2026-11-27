@@ -1,5 +1,6 @@
 import React from "react";
 // import { Link } from 'react-router-dom';
+import Book from "../components/Book.tsx";
 import "./ECECUT.css";
 import bannerECECUT from "../assets/banner/bannerEcecut.jpg";
 
@@ -293,6 +294,10 @@ function ECECUT() {
             </div>
           </div>
         </div>
+
+      <div style={{width: "100%"}}>
+        <Book />
+      </div>
 
         <div className="section-contacto">
           <div className="contacto-card">

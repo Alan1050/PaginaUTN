@@ -291,26 +291,36 @@ function ComiteEtica() {
             <div className="codigos-contenido">
               <h3 className="codigos-titulo">Códigos que nos rigen</h3>
               <div className="codigos-lista">
-                <div className="codigo-item">
+                <a
+                  href="https://assets.utnay.edu.mx/ComiteEtica/CODIGO_DE_ETICA.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="codigo-item"
+                >
                   <span className="codigo-icono">📘</span>
                   <div className="codigo-texto">
                     <strong>Código de Ética</strong>
-                    <p>
+                    <p style={{ textDecoration: "none", color: "white" }}>
                       Principios y valores que guían el comportamiento de los
                       servidores públicos
-                    </p>
+                    </p>|
                   </div>
-                </div>
-                <div className="codigo-item">
+                </a>
+                <a
+                  href="https://assets.utnay.edu.mx/ComiteEtica/CODIGO_DE_CONDUCTA_VALIDADO%20FINAL.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="codigo-item"
+                >
                   <span className="codigo-icono">📗</span>
                   <div className="codigo-texto">
                     <strong>Código de Conducta</strong>
-                    <p>
+                    <p style={{ textDecoration: "none", color: "white" }}>
                       Reglas específicas de actuación para el personal de la UT
                       Nayarit
                     </p>
                   </div>
-                </div>
+                </a>
               </div>
             </div>
           </div>
