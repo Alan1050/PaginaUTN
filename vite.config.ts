@@ -41,6 +41,11 @@ export default defineConfig({
         target: 'http://127.0.0.1:8787',
         changeOrigin: true,
       },
+      '/r2': {
+        target: 'https://assets.utnay.edu.mx',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/r2/, ''),
+      },
     },
   },
   build: {

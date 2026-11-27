@@ -16,8 +16,13 @@ import {
   ChevronsLeft,
   ChevronsRight,
 } from "lucide-react";
-import estandaresPdf from "../assets/extras/ESTANDARES-DE-COMPETENCIA-2026.pdf";
+import { URL_ASSETS_ADICIONALES } from "../config/constants";
 import "./Book.css";
+
+const ESTANDARES_PDF_PATH = "/adicionales/ESTANDARES-DE-COMPETENCIA-2026.pdf";
+const estandaresPdf = import.meta.env.DEV
+  ? `/r2${ESTANDARES_PDF_PATH}`
+  : `${URL_ASSETS_ADICIONALES}/ESTANDARES-DE-COMPETENCIA-2026.pdf`;
 
 pdfjs.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
@@ -184,26 +189,40 @@ function Book() {
     setNumPages(0);
     renderingPagesRef.current.clear();
 
-    const loadingTask = pdfjs.getDocument({
-      url: estandaresPdf,
-      rangeChunkSize: 131072,
-      disableAutoFetch: false,
-      disableStream: false,
-    });
+    let activeTask: ReturnType<typeof pdfjs.getDocument> | null = null;
 
-    loadingTask.onProgress = (progress: { loaded: number; total: number }) => {
-      if (cancelled) return;
-      if (progress.total > 0) {
-        const pct = clamp(
-          Math.round((progress.loaded / progress.total) * 100),
-          0,
-          99
-        );
-        setLoadProgress(pct);
-      }
+    const loadDocument = async (disableRange: boolean) => {
+      const loadingTask = pdfjs.getDocument({
+        url: estandaresPdf,
+        rangeChunkSize: 131072,
+        disableAutoFetch: false,
+        disableStream: disableRange,
+        disableRange,
+        withCredentials: false,
+      });
+      activeTask = loadingTask;
+
+      loadingTask.onProgress = (progress: { loaded: number; total: number }) => {
+        if (cancelled) return;
+        if (progress.total > 0) {
+          const pct = clamp(
+            Math.round((progress.loaded / progress.total) * 100),
+            0,
+            99
+          );
+          setLoadProgress(pct);
+        }
+      };
+
+      return loadingTask.promise;
     };
 
-    loadingTask.promise
+    loadDocument(false)
+      .catch(async (firstErr: unknown) => {
+        if (cancelled) throw firstErr;
+        // Reintentar con GET simple por si el servidor R2 bloquea preflight de Range
+        return loadDocument(true);
+      })
       .then(async (doc) => {
         if (cancelled) {
           await doc.destroy();
@@ -222,15 +241,15 @@ function Book() {
       })
       .catch((err: unknown) => {
         if (cancelled) return;
-        console.error("Error al cargar el catálogo PDF:", err);
+        console.error("Error al cargar el catálogo PDF desde R2:", err);
         setLoadError(
-          "No se pudo cargar el catálogo de Estándares de Competencia. Intenta recargar."
+          "No se pudo cargar el catálogo de Estándares de Competencia. Verifica la configuración CORS de R2 o intenta recargar."
         );
       });
 
     return () => {
       cancelled = true;
-      loadingTask.destroy();
+      activeTask?.destroy();
       if (activeDoc) {
         activeDoc.destroy();
       }

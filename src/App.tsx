@@ -27,7 +27,7 @@ import ComiteEtica from "./pages/ComiteEtica.tsx";
 import Egresados from "./pages/Egresados.tsx";
 import InformesFinancieros from "./pages/InformesFinancieros.tsx";
 import GuiasPago from "./pages/GuiasPago.tsx";
-import Agent from './components/Agent';
+// import Agent from './components/Agent';
 import CulturaPaz from "./pages/CulturaPaz.tsx";
 import CentroInformacion from "./pages/CentroInformacion.tsx";
 import BackButton from "./components/BackButton.tsx";
@@ -88,11 +88,11 @@ function App() {
       />
 
 
-        <Agent
+       {/* <Agent
         position="bottom-right"
         size={isMobile ? "small" : "medium"} 
         excludePaths={excludedRoutes}
-        /> 
+        /> */}
 
       <Routes>
         <Route path="/" element={<HomePage />} />
