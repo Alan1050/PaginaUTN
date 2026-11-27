@@ -191,10 +191,12 @@ function Book() {
 
     let activeTask: ReturnType<typeof pdfjs.getDocument> | null = null;
     const fetchController = new AbortController();
+    const requestUrl =
+      retryToken > 0 ? `${estandaresPdf}?r=${retryToken}` : estandaresPdf;
 
     const loadViaRange = async () => {
       const loadingTask = pdfjs.getDocument({
-        url: estandaresPdf,
+        url: requestUrl,
         rangeChunkSize: 131072,
         disableAutoFetch: false,
         disableStream: false,
@@ -218,16 +220,51 @@ function Book() {
     };
 
     const loadViaDirectFetch = async () => {
-      const response = await fetch(estandaresPdf, {
+      const sep = estandaresPdf.includes("?") ? "&" : "?";
+      const fallbackUrl = `${estandaresPdf}${sep}cb=${Date.now()}`;
+      const response = await fetch(fallbackUrl, {
         mode: "cors",
-        cache: "reload",
         credentials: "omit",
         signal: fetchController.signal,
       });
       if (!response.ok) {
         throw new Error(`HTTP ${response.status} al descargar el catálogo PDF`);
       }
-      const data = new Uint8Array(await response.arrayBuffer());
+
+      const contentLength = Number(response.headers.get("content-length") || 0);
+      let data: Uint8Array;
+
+      if (response.body && contentLength > 0) {
+        const reader = response.body.getReader();
+        const chunks: Uint8Array[] = [];
+        let received = 0;
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          if (cancelled) {
+            await reader.cancel();
+            throw new Error("Carga cancelada");
+          }
+          if (value) {
+            chunks.push(value);
+            received += value.byteLength;
+            setLoadProgress(
+              clamp(Math.round((received / contentLength) * 100), 0, 99)
+            );
+          }
+        }
+
+        data = new Uint8Array(received);
+        let offset = 0;
+        for (const chunk of chunks) {
+          data.set(chunk, offset);
+          offset += chunk.byteLength;
+        }
+      } else {
+        data = new Uint8Array(await response.arrayBuffer());
+      }
+
       const loadingTask = pdfjs.getDocument({ data });
       activeTask = loadingTask;
       return loadingTask.promise;
@@ -952,13 +989,23 @@ function Book() {
                 {loadError ? (
                   <>
                     <p>{loadError}</p>
-                    <button
-                      type="button"
-                      className="book-retry-btn"
-                      onClick={() => setRetryToken((t) => t + 1)}
-                    >
-                      Reintentar
-                    </button>
+                    <div className="book-error-actions">
+                      <button
+                        type="button"
+                        className="book-retry-btn"
+                        onClick={() => setRetryToken((t) => t + 1)}
+                      >
+                        Reintentar
+                      </button>
+                      <a
+                        href={ESTANDARES_PUBLIC_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="book-fallback-link"
+                      >
+                        Abrir PDF
+                      </a>
+                    </div>
                   </>
                 ) : (
                   <>

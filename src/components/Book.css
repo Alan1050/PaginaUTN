@@ -511,6 +511,13 @@
   transition: width 0.2s ease;
 }
 
+.book-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
 .book-retry-btn {
   padding: 9px 18px;
   border-radius: 8px;
@@ -519,6 +526,16 @@
   color: #ffffff;
   font-weight: 700;
   cursor: pointer;
+}
+
+.book-fallback-link {
+  padding: 9px 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
 }
 
 /* ========== BARRA INFERIOR Y SCRUBBER ========== */
