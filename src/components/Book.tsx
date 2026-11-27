@@ -19,10 +19,10 @@ import {
 import { URL_ASSETS_ADICIONALES } from "../config/constants";
 import "./Book.css";
 
-const ESTANDARES_PDF_PATH = "/adicionales/ESTANDARES-DE-COMPETENCIA-2026.pdf";
+const ESTANDARES_PUBLIC_URL = `${URL_ASSETS_ADICIONALES}/ESTANDARES-DE-COMPETENCIA-2026.pdf`;
 const estandaresPdf = import.meta.env.DEV
-  ? `/r2${ESTANDARES_PDF_PATH}`
-  : `${URL_ASSETS_ADICIONALES}/ESTANDARES-DE-COMPETENCIA-2026.pdf`;
+  ? "/r2/adicionales/ESTANDARES-DE-COMPETENCIA-2026.pdf"
+  : ESTANDARES_PUBLIC_URL;
 
 pdfjs.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
@@ -190,14 +190,14 @@ function Book() {
     renderingPagesRef.current.clear();
 
     let activeTask: ReturnType<typeof pdfjs.getDocument> | null = null;
+    const fetchController = new AbortController();
 
-    const loadDocument = async (disableRange: boolean) => {
+    const loadViaRange = async () => {
       const loadingTask = pdfjs.getDocument({
         url: estandaresPdf,
         rangeChunkSize: 131072,
         disableAutoFetch: false,
-        disableStream: disableRange,
-        disableRange,
+        disableStream: false,
         withCredentials: false,
       });
       activeTask = loadingTask;
@@ -217,11 +217,27 @@ function Book() {
       return loadingTask.promise;
     };
 
-    loadDocument(false)
+    const loadViaDirectFetch = async () => {
+      const response = await fetch(estandaresPdf, {
+        mode: "cors",
+        cache: "reload",
+        credentials: "omit",
+        signal: fetchController.signal,
+      });
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status} al descargar el catálogo PDF`);
+      }
+      const data = new Uint8Array(await response.arrayBuffer());
+      const loadingTask = pdfjs.getDocument({ data });
+      activeTask = loadingTask;
+      return loadingTask.promise;
+    };
+
+    loadViaRange()
       .catch(async (firstErr: unknown) => {
         if (cancelled) throw firstErr;
-        // Reintentar con GET simple por si el servidor R2 bloquea preflight de Range
-        return loadDocument(true);
+        // Reintentar saltando caché previa y sin cabecera Range
+        return loadViaDirectFetch();
       })
       .then(async (doc) => {
         if (cancelled) {
@@ -242,13 +258,15 @@ function Book() {
       .catch((err: unknown) => {
         if (cancelled) return;
         console.error("Error al cargar el catálogo PDF desde R2:", err);
+        const detail = err instanceof Error ? err.message : String(err);
         setLoadError(
-          "No se pudo cargar el catálogo de Estándares de Competencia. Verifica la configuración CORS de R2 o intenta recargar."
+          `No se pudo cargar el catálogo de Estándares de Competencia (${detail}).`
         );
       });
 
     return () => {
       cancelled = true;
+      fetchController.abort();
       activeTask?.destroy();
       if (activeDoc) {
         activeDoc.destroy();
